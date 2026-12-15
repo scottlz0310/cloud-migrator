@@ -1,0 +1,3 @@
+# 開発で使うツールと版。`mise install` で入れる（.NET SDK は global.json、lefthook は package.json の devDependencies が持つ）。
+[tools]
+bun = "1.4.5"
