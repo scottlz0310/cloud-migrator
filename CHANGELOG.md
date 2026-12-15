@@ -25,6 +25,7 @@
 ### Fixed
 
 - `Microsoft.AspNetCore.Components.WebView.Wpf` 11.0.0 で有効化される Razor アナライザー `BL0012` に対応し、Dashboard の UI イベントハンドラ等における冗長な `StateHasChanged()` 呼び出し（5 ファイル・6 箇所）を削除した（[#344](https://github.com/scottlz0310/cloud-migrator/pull/344) 対応）
+- `ci.yml` が、#345 で `matrix.dotnet` を廃止した後も参照し続けていた問題を修正した。ジョブ名は `Build & Test (windows-latest / .NET )` から `Build & Test (windows-latest)` に、テスト結果の artifact 名は `test-results-windows-latest-dotnet` から `test-results-windows-latest` になる。
 
 ---
 

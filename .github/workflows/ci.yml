@@ -24,7 +24,7 @@ jobs:
         run: pwsh -NoProfile -File .\scripts\Test-StoreSubmissionJson.ps1
 
   build-test:
-    name: Build & Test (${{ matrix.os }} / .NET ${{ matrix.dotnet }})
+    name: Build & Test (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     permissions:
       contents: read
@@ -83,7 +83,7 @@ jobs:
         uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: test-results-${{ matrix.os }}-dotnet${{ matrix.dotnet }}
+          name: test-results-${{ matrix.os }}
           path: |
             "**/TestResults/**/*.trx"
             "**/TestResults/**/coverage.cobertura.xml"
