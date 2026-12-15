@@ -26,6 +26,9 @@ jobs:
   build-test:
     name: Build & Test (${{ matrix.os }} / .NET ${{ matrix.dotnet }})
     runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+      id-token: write
     env:
       LEFTHOOK: 0   # CI では git フックを実行しない
     strategy:
@@ -70,7 +73,7 @@ jobs:
       - name: Codecov へカバレッジ送信
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
-          token: ${{ secrets.CODECOV_TOKEN }}
+          use_oidc: true
           files: ${{ steps.coverage.outputs.path }}
           flags: unit
           fail_ci_if_error: true
