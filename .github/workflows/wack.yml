@@ -30,10 +30,10 @@ jobs:
 
     steps:
       - name: リポジトリを checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: .NET SDK セットアップ
-        uses: actions/setup-dotnet@v6
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
         with:
           global-json-file: global.json
 
@@ -91,7 +91,7 @@ jobs:
             -PackagePath ".\installer\msix\AppPackages\CloudMigrator_${{ steps.manifest.outputs.version }}_x64.msix"
 
       - name: WACK 入力 package を保存
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: msix-wack-input-${{ github.run_id }}
           path: installer/msix/AppPackages/CloudMigrator_*_x64.msix
@@ -106,20 +106,20 @@ jobs:
     steps:
       - name: リリースの MSIX artifact を取得
         if: ${{ inputs.artifact_name != '' }}
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: ${{ inputs.artifact_name }}
           path: wack-input
 
       - name: 手動実行の MSIX artifact を取得
         if: ${{ inputs.artifact_name == '' && needs.build-msix.result == 'success' }}
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: msix-wack-input-${{ github.run_id }}
           path: wack-input
 
       - name: WACK 入力 artifact を再保存
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: wack-input-${{ github.run_id }}
           path: wack-input/*
@@ -136,10 +136,10 @@ jobs:
 
     steps:
       - name: リポジトリを checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: WACK 入力 package を取得
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: wack-input-${{ github.run_id }}
           path: wack-input
@@ -193,7 +193,7 @@ jobs:
 
       - name: WACK レポートを保存
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: wack-reports-${{ github.run_id }}
           path: |
