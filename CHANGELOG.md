@@ -9,7 +9,7 @@
 
 ### Added
 
-- `.gitattributes` を追加し、改行を LF に固定した（Windows の `core.autocrlf` で CRLF の作業ツリーになっても、リポジトリの内容は LF のまま）。
+- `.gitattributes` を追加し、改行を LF に固定した（Windows でも作業ツリーを LF でチェックアウトする）。`.editorconfig` に `end_of_line = lf` を指定し、`dotnet format` も LF を期待するようにした。Microsoft Store の提出用 CSV（`docs/assets/store/listingData.csv`）は、Partner Center の要件のため CRLF でチェックアウトする。
 - `bunfig.toml`: `minimumReleaseAge = 259200`（3 日）を追加。公開から 3 日未満の版を新規に解決しない。lock file maintenance は Renovate の minimumReleaseAge を迂回するため、無人の自動マージに対する防御としてパッケージマネージャ側で止める
 
 ### Changed

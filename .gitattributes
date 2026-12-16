@@ -1,1 +1,4 @@
 * text=auto eol=lf
+
+# Partner Center の手動インポートは UTF-8 BOM + CRLF を要求する（LF だと行が連結されて無効になる）。
+docs/assets/store/listingData.csv text eol=crlf
